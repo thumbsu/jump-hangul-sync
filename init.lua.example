@@ -1,0 +1,19 @@
+require("hs.ipc")
+
+jumpHangulSync = dofile(os.getenv("HOME") .. "/.hammerspoon/jump_hangul_sync.lua")
+
+jumpHangulSync.start({
+  inputSources = {
+    english = "com.apple.keylayout.ABC",
+    korean = "com.apple.inputmethod.Korean.2SetKorean",
+  },
+
+  toggleTrigger = {
+    mode = "keyDown",
+    key = "space",
+    modifiers = { "cmd" },
+  },
+
+  showMenuBar = true,
+  debug = false,
+})
